@@ -54,8 +54,9 @@ footer .legal-row a:is(:hover, :focus-visible) { opacity: 1; text-decoration: un
   padding: 14px 8px;
   color: inherit;
   font-size: 13px;
+  text-align: center;
   text-decoration: none;
 }
 
-.build-page .build-credit :is(strong, span) { color: #172842; }
+.build-page .build-credit strong { color: #172842; }
 .build-page .build-credit:is(:hover, :focus-visible) { text-decoration: underline; }
