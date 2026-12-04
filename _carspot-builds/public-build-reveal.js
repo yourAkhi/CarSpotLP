@@ -37,7 +37,7 @@ async function prepare(pane) {
 }
 
 function syncLoadingScreen() {
-  const page = root.querySelector('.community-builds-page[data-detail]');
+  const page = root.querySelector('.community-builds-page');
   if (screen && page !== loadingPage) reveal();
   if (!page) return;
 
