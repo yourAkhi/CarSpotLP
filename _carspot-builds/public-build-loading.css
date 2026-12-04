@@ -1,5 +1,15 @@
-.build-page #root:has(.public-build-loading) {
-  width: 100%;
+.build-page > .public-build-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+html:has(.build-page > .public-build-loading) {
+  overflow: hidden;
+}
+
+.build-page:has(> .public-build-loading) footer {
+  display: none;
 }
 
 .public-build-loading {
