@@ -1,0 +1,142 @@
+/*
+ * CarSpot • v1.1 • Zentrale Rollen für App und Handbuch, siehe DESIGN.md.
+ * B = Wert aus dem Bestand, N = neuer Standard. Der Katalog liest diese Datei direkt.
+ * Eine Deklaration pro Zeile. Die Gruppen und Kommentare sind Teil der Dokumentation.
+ */
+:root {
+  /* @ Farben */
+  --cs-action: #114fea; /* B · Hauptaktion und nächster Schritt, weiß beschriften */
+  --cs-action-pressed: #073cb6; /* B · Gedrückte Hauptaktion, Senden und Route */
+  --cs-finish: #142747; /* B · Abschließendes Speichern im Assistenten */
+  --cs-finish-pressed: #091a36; /* N · Gedrückter Abschluss ohne Wechsel der Bedeutung */
+  --cs-accent: #155cf1; /* B · Aktiver Tab, Pin, Fokus und Einstieg in die Anmeldung */
+  --cs-secondary: #e6effc; /* B · Zurück oder Abbrechen mit dunkler Schrift */
+  --cs-selected: #e0edff; /* B · Fläche für gedrückte Kachel oder markierten Filter */
+  --cs-ink: #112445; /* B · Titel, Eingaben und primärer Text auf hellen Flächen */
+  --cs-muted: #556989; /* B · Erklärungen und Metadaten auf Weiß */
+  --cs-inverse: #ffffff; /* B · Text und Icons auf dunkler Fläche */
+  --cs-surface: var(--cs-inverse); /* N · Lesefläche für Blatt, Karte und Formular */
+  --cs-canvas: #f3f7fe; /* B · Hintergrund zwischen weißen Gruppen und hinter der Linkvorschau */
+  --cs-feed-gap-color: #e4ebf4; /* B · Sichtbarer Abstand zwischen Beiträgen */
+  --cs-field: #eff5ff; /* B · Eingabefläche und Chat-Hinweis */
+  --cs-line: #d7e3f1; /* B · Dekorative Trennlinie, keine alleinige Begrenzung eines Bedienelements */
+  --cs-control-edge: #657b9b; /* N · Erforderliche Kontur leerer Auswahlfelder auf heller Fläche */
+  --cs-disabled: #e4e7ec; /* B · Gesperrte Aktion, immer mit disabled oder aria-disabled */
+  --cs-disabled-ink: #596372; /* B · Text und Zeichen einer gesperrten Aktion */
+  --cs-info: #124ece; /* B · Pflichtangabe oder neutrale Information */
+  --cs-info-soft: #e8f0ff; /* B · Hintergrund neutraler Statusmarken */
+  --cs-success: #077158; /* B · Positiver Status mit Haken und Text */
+  --cs-success-soft: #e3f7ef; /* B · Hintergrund abgeschlossener Eingaben */
+  --cs-warning: #894507; /* N · Noch korrigierbare Folge, mit Warnsymbol */
+  --cs-warning-soft: #fff3d9; /* N · Hintergrund eines Prüfhinsweises */
+  --cs-error: #b42432; /* B · Feldfehler und fehlgeschlagene Vorgänge */
+  --cs-error-soft: #ffedf1; /* B · Hintergrund einer Fehlermeldung */
+  --cs-danger: #c32f42; /* B · Bestätigte Aktion mit Datenverlust, weiß beschriften */
+  --cs-confirm: #244882; /* B · Bestätigen einer neutralen Rückfrage im ConfirmDialog */
+  --cs-scrim: rgb(9 20 40 / 37%); /* B · Hintergrund nur hinter einem modalen Dialog */
+  --cs-tile-fill: linear-gradient(160deg, #f7faff, #ebf2fc); /* B · Leichte Tönung der illustrierten Erstellen-Kacheln */
+  --cs-photo-shade: linear-gradient(180deg, transparent 10%, rgb(6 18 40 / 86%) 100%); /* N · Unterer Schutz für weißen Bildtext, am hellsten Bild prüfen */
+  --cs-chat-fill: linear-gradient(175deg, #f8f8f8, #f1f1f1); /* B · Neutralgraue Grundfläche für Yoshis CarSpot-Mix */
+
+  /* @ Schrift */
+  --cs-font: "CarSpot Manrope", Roboto, system-ui, sans-serif; /* B · Variable Schrift für lateinische Bedienoberflächen */
+  --cs-font-ar: system-ui, "Segoe UI", sans-serif; /* N · Arabischer Text, reale Glyphen auf beiden Plattformen prüfen */
+  --cs-page: 800 1.875rem/1.15 var(--cs-font); /* N · Seitentitel, 30 px bei 16 px Basis */
+  --cs-step: 800 1.625rem/1.12 var(--cs-font); /* N · Name eines Assistentenschritts */
+  --cs-title: 800 1.375rem/1.31 var(--cs-font); /* N · Beitragstitel und Zwischenüberschriften */
+  --cs-body: 530 1rem/1.39 var(--cs-font); /* B · Fließtext und Chatnachrichten */
+  --cs-button: 750 1rem/1.25 var(--cs-font); /* N · Aktionsverb in Feldern und Fußleisten */
+  --cs-label: 700 0.9375rem/1.35 var(--cs-font); /* N · Formularlabel und Listeneintrag */
+  --cs-caption: 550 0.875rem/1.45 var(--cs-font); /* N · Hilfstext, Zeit und Zusatzinformation */
+  --cs-badge: 750 0.75rem/1.4 var(--cs-font); /* N · Kurzer eingebetteter Status, keine alleinige Aktion */
+  --cs-track-heading: -0.035em; /* N · Laufweite kräftiger lateinischer Überschriften */
+  --cs-track-body: -0.018em; /* B · Laufweite für lateinischen Lesetext im Chat */
+  --cs-ar-leading: 1.55; /* N · Zeilenhöhe für arabische Schrift und Vokalzeichen */
+
+  /* @ Abstände */
+  --cs-gap-icon: 4px; /* B · Kleine Lücke zwischen Symbol und Status */
+  --cs-gap-copy: 5px; /* B · Zwischen Feed-Titel und Beschreibung */
+  --cs-gap-label: 7px; /* B · Zwischen Feldbezeichnung und Eingabe */
+  --cs-gap-tight: 8px; /* B · Nahe verwandte Bedienelemente */
+  --cs-gap-buttons: 10px; /* B · Benachbarte Aktionen in der Fußleiste */
+  --cs-gap-post: 11px; /* B · Feedanfang und Abstand zweier Beiträge, einmal pro Fuge */
+  --cs-gap-row: 12px; /* N · Abstand zwischen Zeilen in einer Gruppe */
+  --cs-inset-card: 16px; /* B · Standardinnenrand im Formular und in Karten */
+  --cs-inset-feed: 17px; /* B · Seitlicher Einzug der Feedtexte und Linie */
+  --cs-after-photo: 18px; /* B · Reserve unter Feedfotos inklusive Galeriepunkten */
+  --cs-inset-sheet: 18px; /* B · Innenrand des Aktionsblatts vor Safe Area */
+  --cs-gap-group: 24px; /* N · Neue inhaltliche Gruppe im selben Schritt */
+  --cs-gap-section: 32px; /* N · Abstand zwischen eigenständigen Abschnitten */
+
+  /* @ Formen */
+  --cs-radius-badge: 6px; /* B · Kompakte Feldmarkierung und kleine Blasenecke */
+  --cs-radius-field: 12px; /* B · Eingaben und rechteckige Assistentenaktionen */
+  --cs-radius-bio: 15px; /* B · Banner im Profil */
+  --cs-radius-card: 16px; /* B · Karte für zusammengehörige Formularinhalte */
+  --cs-radius-toast: var(--cs-radius-pill); /* B · Kompakte Kurzmeldung in Kapselform */
+  --cs-radius-post: 20px; /* B · Alle vier Ecken eines Beitrags und große Chat-Ecken */
+  --cs-radius-sheet: 24px; /* B · Obere Blattkanten oder freie Kante des Seitenmenüs */
+  --cs-radius-map: 26px; /* B · Weiße Leiste über der offenen Karte */
+  --cs-radius-dialog: 28px; /* B · Zentrierte Bestätigung */
+  --cs-radius-auth: 30px; /* B · Oberkante des Formulars beim Einstieg */
+  --cs-radius-pill: 999px; /* B · Kapsel für Anmeldung und kompakte Filter */
+  --cs-line-width: 1px; /* B · Feldrand und innere Trennlinie */
+  --cs-focus-width: 2px; /* B · Tastaturring auf ruhigem Hintergrund */
+  --cs-focus-offset: 3px; /* N · Freiraum zwischen Taste und Tastaturring */
+  --cs-tab-indicator: 3px; /* B · Sichtbarer Strich am ausgewählten Tab */
+
+  /* @ Tiefe */
+  --cs-shadow-chat: 0 2px 6px #14387809, 0 0.5px 1.5px #14387813; /* B · Abhebung einer Nachricht vom Muster */
+  --cs-shadow-map: 0 2px 4px #0f24451c, 0 5px 16px #0f244525; /* B · Schwebende Kartentasten auf unruhigem Grund */
+  --cs-shadow-toast: 0 6px 21px #132f5f1c, 0 1px 3px #153e8420; /* B · Kurzmeldung über hellen Flächen und Fotos */
+  --cs-shadow-sheet: 0 -2px 12px rgb(23 40 66 / 14%); /* B · Vom unteren Rand kommendes Aktionsblatt */
+  --cs-shadow-modal: 0 28px 60px -16px #08163059, 0 8px 26px -8px #08163026; /* B · Dialog über abgedunkelter App */
+  --cs-blur: 7px; /* B · Hintergrundunschärfe im Bestätigungsdialog */
+  --cs-layer-sheet: 9500; /* B · Blattebene im Kartenkontext */
+  --cs-layer-dialog: 99999; /* B · Bestätigung im App-Portal */
+  --cs-layer-toast: 200000; /* B · Kurzmeldung im Dokument, kein Ersatz für Inhalte im nativen Dialog */
+
+  /* @ Symbole */
+  --cs-icon-hint: 16px; /* B · Kleines Textsymbol oder sichtbares Schließen im Erstellen-Menü */
+  --cs-icon-action: 22px; /* B · Pfeil neben der Aktion im Assistenten */
+  --cs-icon-nav: 24px; /* N · Standardsymbol einer Hauptnavigation */
+  --cs-icon-stroke: 2; /* B · Lucide-Linienbreite im 24er Koordinatensystem */
+  --cs-pin-width: 44px; /* B · Roter Zielpin der Spot-Anfahrt */
+  --cs-pin-height: 53px; /* B · Höhe einschließlich Schatten unter der Spitze */
+  --cs-pin-anchor-x: 22px; /* B · Horizontale Zielkoordinate des roten Pins */
+  --cs-pin-anchor-y: 50px; /* B · Vertikale Zielkoordinate des roten Pins */
+
+  /* @ Layout */
+  --cs-target: 44px; /* B · Mindestmaß einer eigenständigen Trefferfläche je Achse */
+  --cs-action-height: 48px; /* B · Mindesthöhe einer Aktion im Assistenten */
+  --cs-dialog-action: 50px; /* B · Mindesthöhe in der Bestätigung */
+  --cs-login-action: 52px; /* B · Höhe der regulären Anmeldekapsel */
+  --cs-screen-edge: clamp(13px, 4vw, 21px); /* B · Responsiver Rand der Spot-Planung */
+  --cs-form-max: 560px; /* B · Obergrenze für zentrierte Assistenteninhalte */
+  --cs-dialog-max: 386px; /* B · Maximale Dialogbreite vor zusätzlichen Randabzügen */
+  --cs-map-head: 110px; /* B · Kartenkopf ohne obere Systemfläche */
+  --cs-map-nav: 66px; /* B · Untere Navigation ohne Gestenbereich */
+  --cs-handle-width: 36px; /* B · Sichtbare Breite der Griffmarkierung */
+  --cs-handle-height: 4px; /* B · Sichtbare Höhe der Griffmarkierung */
+  --cs-handle-zone: 20px; /* B · Höhe der ergänzenden Zugzone neben der Schließen-Taste */
+  --cs-sheet-threshold: 120px; /* B · Dokumentierte Grenze des SheetHandle, nur darüber schließen */
+  --cs-safe-top: var(--effective-safe-top, env(safe-area-inset-top, 0px)); /* N · Einmaliger oberer Abstand im zuständigen Container */
+  --cs-safe-bottom: var(--safe-bottom, env(safe-area-inset-bottom, 0px)); /* N · Einmaliger unterer Abstand im zuständigen Container */
+  --cs-safe-left: var(--safe-left, env(safe-area-inset-left, 0px)); /* N · Physischer linker Bildschirmausschnitt */
+  --cs-safe-right: var(--safe-right, env(safe-area-inset-right, 0px)); /* N · Physischer rechter Bildschirmausschnitt */
+
+  /* @ Bewegung */
+  --cs-press: 120ms; /* B · Unmittelbares Drücken einer Taste */
+  --cs-press-scale: 0.98; /* B · Visuelle Verkleinerung der Aktion ohne Layoutsprung */
+  --cs-toast-motion: 180ms; /* B · Ein- und Ausblenden einer Kurzmeldung */
+  --cs-dialog-motion: 210ms; /* B · Einblenden der Bestätigung */
+  --cs-sheet-motion: 240ms; /* B · Einfahren oder Rückweg des Aktionsblatts */
+  --cs-tab-motion: 320ms; /* B · Verschieben der hellen Anmeldeauswahl */
+  --cs-photo-motion: 800ms; /* B · Überblenden eines bereits dekodierten Einstiegsfotos */
+  --cs-skeleton-motion: 1700ms; /* B · Ein Durchlauf des Lichtbands im Profil */
+  --cs-toast-info: 3000ms; /* B · Dauer für Info und Erfolg inklusive Ausblenden */
+  --cs-toast-error: 5500ms; /* B · Dauer einer ergänzenden Fehlermeldung */
+  --cs-ease-sheet: cubic-bezier(0.22, 0.75, 0.2, 1); /* B · Auslauf nach dem Loslassen des Griffs */
+  --cs-ease-dialog: cubic-bezier(0.2, 0.72, 0.2, 1); /* B · Ruhiges Erscheinen der Entscheidung */
+  --cs-motion-off: 0ms; /* N · Reduzierte Bewegung, Endzustand sofort darstellen */
+}

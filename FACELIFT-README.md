@@ -1,23 +1,24 @@
-# CarSpot - Facelift
+﻿# CarSpot Website
 
-Die Startseite basiert wieder auf dem originalen Auftritt von carspot.gg: dunkler Hintergrund, Blau-Mint-Akzente, Original-Logo, Claim, App-Screenshot, Downloads und Kontakt.
+Die statische Startseite in `index.html` verwendet den CarSpot-Designkatalog v1.1 vom 25. Dezember 2026. Sie lässt sich ohne Installation öffnen. Für lokale Tests der Weiterleitung und aller Links im Projektordner `python -m http.server 8080 --bind 127.0.0.1` starten und [die Startseite](http://127.0.0.1:8080/) aufrufen.
 
-## Gestaltung
+## Darstellung
 
-- Ruhigere Hintergrundfarben, feinere Rahmen und einheitliche Typografie.
-- Desktop: Text und Downloads neben dem Original-Screenshot. Mobil: Zentrierte Ueberschrift mit Beschreibung als Subtext, darunter die grosse App-Vorschau mit Katze und die zentrierten Download-Buttons. Navigation und Landschaftsmotive entsprechen der Desktopansicht.
-- Gemeinsame Gestaltung von Startseite, Releases und Rechtstexten durch facelift.css.
-- Android- und iOS-Downloads führen über den Download-Dialog zu Google Play beziehungsweise zum Apple App Store.
-- Normales Seitenscrolling, Tastatur-Fokusmarkierungen und reduzierte Bewegung werden unterstuetzt.
+- Die [Desktopansicht](mockups/carspot-desktop.png) enthält die Navigation, den App-Download, eine Fotogalerie, die Bereiche „Spots“, „Cars“ und „Community“ sowie den Kontaktbereich.
+- Die [Mobilansicht](mockups/carspot-mobil.png) verwendet denselben Titel, dieselben Store-Links und dieselbe App-Aufnahme. Bis 700 px Inhaltsbreite sowie im kurzen Querformat bis 960 × 500 px bleibt die Seite auf den Download ausgerichtet. Der direkte Kontaktlink `#kontakt` zeigt auch mobil die Kontaktmöglichkeiten.
+- `download/index.html` leitet bestehende Aufrufe von `/download/` auf `/#download` weiter. Das Sprungziel begrenzt die Breite und aktiviert so auch auf einem großen Monitor die kompakte Ansicht.
+- Im [Download-Dialog](mockups/carspot-download.png) führt die gewählte Plattform direkt in den jeweiligen Store. „App laden“ bietet beide an. Die QR-Codes unter `assets/store-badges/` enthalten die jeweiligen Store-URLs oder `https://carspot.gg/download/`. Bei Änderungen der Links auch die QR-Codes aktualisieren.
 
-## Vorschau
+## Quellen und Pflege
 
-index.html im Browser oeffnen oder `python -m http.server 8080 --bind 127.0.0.1` starten und http://127.0.0.1:8080 aufrufen. Keine Installation und kein Build erforderlich. Die Website wird statisch über Cloudflare ausgeliefert.
+- `site-shell.css` lädt den unveränderten Stand von `CarSpot/src/design-system/tokens.css` aus `assets/tokens.css`. Die Website verwendet Manrope einschließlich des statischen 800er-Schnitts aus `CarSpot/src/assets/consent/`. Die Lizenz liegt bei den Schriftdateien.
+- `responsive-home.css` regelt den Einstieg. Die Größe des Claims folgt der größeren Titelgestaltung im Handbuch. Die Store-Buttons behalten ihre vorgegebenen Proportionen.
+- Die Galerie verwendet die 12 Auto- und 9 Yoshi-Motive aus `CarSpot/src/auth/authBackgrounds.ts`. Die WebP-Dateien in `assets/scenes/` stammen aus den PNG-Originalen unter `CarSpot/mockups/anmeldung-*/Originale/`. Die Nummern entsprechen denen in `CarSpot/public/auth/`. Das erste Bild steht in `index.html`. Für die breiten Motive 07, 21 und 23 ist der Ausschnitt in `responsive-home.css` angepasst.
+- `hero-slideshow.js` wechselt das Motiv alle 2,5 Sekunden und lädt jeweils das nächste Bild vor. Die Galerie pausiert außerhalb des sichtbaren Bereichs, im Hintergrund und bei geöffnetem Download-Dialog. Bei reduzierter Bewegung beginnt sie pausiert. Direkt auf das Motiv tippen oder die Leertaste bei fokussiertem Bild drücken, um den Wechsel anzuhalten oder fortzusetzen. Wischgesten und Pfeiltasten wechseln das Motiv einzeln.
+- Die Illustrationen für „Spots“, „Cars“ und „Community“ stammen aus `CarSpot/src/assets/spot-camera-map.webp`, `CarSpot/public/vehicle/setup/coupe.webp` und `CarSpot/src/assets/spot-properties/comments-map.webp`.
+- `assets/app/fuerholzen-android.jpg` ist der bereitgestellte Original-Screenshot des Spots „Fürholzen Raststätte“ in 907 × 2015 Pixeln. Profilname und Kennzeichen sind sichtbar. Das SVG in `index.html` überlagert die obere Statusleiste mit 13:37, 5G, vollem Empfang und vollem Akku. Rahmen, Frontkamera und Seitentasten entstehen in `responsive-home.css`. [Kartenquellen](assets/app/map-credits.txt)
+- Für die Vorschau sind keine Abfragen von Benutzerkonten oder Kartenservern erforderlich. Die App, die Build-Seiten, ihre Weiterleitungen und `footer-legal.css` bleiben unabhängig von den Website-Stilen.
 
-Der vorherige Entwurf in premium.css und premium.js ist nicht mehr eingebunden. Bestehende Basisstile und Dialogskripte werden weiterverwendet.
+## Prüfpunkte
 
-## Validierung
-
-Mobil- und Desktoplayout bei 320 bis 1440 Pixeln lokal im Browser geprueft, inklusive Screenshots, horizontalem Ueberlauf und Android-/iOS-Download-Dialogen. JavaScript-Syntax geprueft. Nicht veroeffentlicht.
-
-Die Navigation besteht aus rechtsbuendig angeordneten Links zu Releases und Kontakt. Es gibt kein Seitenmenue. Die Features-Seite wurde entfernt. Der Hintergrund kombiniert die urspruengliche dunkelblaue Farbwelt mit einem groesseren weissen Verlauf hinter der App.
+Kompaktansicht und volle Ansicht bei 700 und 701 px sowie 320 × 568, 390 × 867, 430 × 932 und im Querformat prüfen. Bei 150 % Schrift und mit Systemabständen auf Umbrüche achten. Beide Stores, Escape, Rückkehr zum Auslöser, Cookie-Hinweis, Rechtslinks, Tastaturbedienung und Fotowechsel mit reduzierter Bewegung prüfen.

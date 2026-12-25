@@ -1,5 +1,6 @@
 (function () {
   const STORAGE_KEY = 'carspot_cookie_notice_acknowledged';
+  let opener = null;
 
   function getBanner() {
     return document.getElementById('cookie-banner');
@@ -38,6 +39,8 @@
   function acknowledgeAndHide() {
     saveAcknowledgement();
     hideBanner();
+    opener?.focus({ preventScroll: true });
+    opener = null;
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -60,7 +63,9 @@
     reopenButtons.forEach(function (button) {
       button.addEventListener('click', function (event) {
         event.preventDefault();
+        opener = button;
         showBanner();
+        acceptButton?.focus();
       });
     });
   });

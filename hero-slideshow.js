@@ -1,142 +1,148 @@
 (() => {
-  'use strict';
-
-  const hero = document.querySelector('.home-hero--slideshow');
-  if (!hero) return;
-  const layers = [...hero.querySelectorAll('.hero-background__layer')];
-  if (layers.length !== 2) return;
-
-  const desktop = window.matchMedia('(min-width: 701px)');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const base = 'assets/hero/';
-  // Each scene has an independently composed portrait and landscape image.
+  const gallery = document.querySelector(".scenes");
+  if (!gallery) return;
+  const toggle = gallery.querySelector(".scene-toggle");
+  const status = gallery.querySelector('[role="status"]');
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let image = gallery.querySelector(".scene");
+  const dialog = document.querySelector("#store-modal");
+  const interval = 2500;
+  // Motive aus CarSpot/src/auth/authBackgrounds.ts.
   const scenes = [
-    ['alpine', '06', '50% 0%'],
-    ['coast', '01', '65% 0%'],
-    ['urban', '03', '40% 0%'],
-    ['skyline', '02', '78% 0%'],
-    ['bridge', '04', '50% 0%'],
-    ['forest', '05', '65% 0%'],
-    ['industrial', '07', '50% 0%'],
-    ['harbor', '08', '55% 0%'],
-    ['winter', '09', '70% 0%']
-  ].map(([name, portrait, focus]) => ({
-    desktop: `desktop-${name}.avif`,
-    mobile: `mobile-${portrait}.avif`,
-    focus,
-  }));
-  const imageUrl = scene => `${base}${desktop.matches ? scene.desktop : scene.mobile}`;
-  let currentScene = scenes[0];
-  let activeLayer = 0;
-  let order = [];
-  let timer;
-  let generation = 0;
+    ["01", image.alt],
+    ["42", "Yoshi mit Kamera und Tasche vor einem Bergpanorama"],
+    ["02", "Schwarzes Coupé vor einer beleuchteten Brücke"],
+    ["37", "Yoshi mit Sonnenbrille am offenen Autofenster"],
+    ["07", "Sonnenstrahlen über einem Coupé auf einer nassen Waldstraße"],
+    ["11", "Yoshi winkt im CarSpot-Hoodie vor der Skyline"],
+    ["08", "Coupé vor der roten Lichtspur einer Gebäudefassade"],
+    ["15", "Yoshi im Neonlicht einer regennassen Straße"],
+    ["09", "Coupé an einer stürmischen Küste mit Leuchtturm"],
+    ["32", "Yoshi mit Kamera am Wasser in der Abenddämmerung"],
+    ["21", "Schwarzes Coupé auf einer Passstraße"],
+    ["48", "Yoshi beobachtet ein fallendes Herbstblatt"],
+    ["23", "Drei Sportwagen auf einer kurvigen Küstenstraße"],
+    ["31", "Yoshi schaut durch ein verregnetes Fenster auf die Stadt"],
+    ["24", "Luftaufnahme eines Coupés in einer Kurve an der Adria"],
+    ["44", "Yoshi im Zug vor einer verschneiten Landschaft"],
+    ["26", "Coupé im Licht eines Tunnels"],
+    ["41", "Yoshi am Bahnsteig vor einem vorbeifahrenden Zug"],
+    ["06", "Schwarzes Coupé in einer Rennstreckenkurve von oben"],
+    ["10", "Scheinwerfer und Felge im goldenen Abendlicht"],
+    ["30", "Regentropfen im roten Licht eines Rücklichts"],
+  ];
+  let current = 0;
+  let requested = 0;
+  let playing = !reduced.matches;
   let inView = true;
-  let imagesReady = false;
-  const pending = new Map();
+  let advanceTimer, preloadTimer, prepared;
 
-  function shuffle() {
-    order = scenes.filter(scene => scene !== currentScene);
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
+  function canAdvance() {
+    return playing && inView && !document.hidden && !dialog?.open;
+  }
+
+  function loadPhoto(index) {
+    if (prepared?.index === index) return prepared.photo;
+    const photo = new Image();
+    photo.className = "scene";
+    const [id, alt] = scenes[index];
+    photo.alt = alt;
+    photo.draggable = false;
+    photo.src = `assets/scenes/auth-bg-${id}.webp`;
+    return photo;
+  }
+
+  function stopTimers() {
+    clearTimeout(advanceTimer);
+    clearTimeout(preloadTimer);
+  }
+
+  function schedule() {
+    stopTimers();
+    toggle.setAttribute("aria-label", playing ? "Bildwechsel pausieren" : "Bildwechsel starten");
+    if (!canAdvance()) return;
+    // Nach dem Übergang nur das nächste Motiv vorladen.
+    preloadTimer = setTimeout(() => {
+      const index = (requested + 1) % scenes.length;
+      prepared = { index, photo: loadPhoto(index) };
+    }, 1000);
+    advanceTimer = setTimeout(() => step(1, true), interval);
+  }
+
+  async function step(direction, automatic = false) {
+    stopTimers();
+    requested = (requested + direction + scenes.length) % scenes.length;
+    const index = requested;
+    const photo = loadPhoto(index);
+    prepared = undefined;
+    try {
+      await photo.decode();
+    } catch {
+      if (index !== requested) return;
+      if (!automatic) {
+        requested = current;
+        status.textContent = "Das Foto konnte nicht geladen werden.";
+      }
+      schedule();
+      return;
     }
+    if (index !== requested) return;
+    if (automatic && !canAdvance()) {
+      requested = current;
+      return;
+    }
+    schedule();
+    if (index === current) return;
+    current = index;
+    if (!automatic) status.textContent = `Foto ${index + 1} von ${scenes.length}. ${photo.alt}`;
+    const old = image;
+    old.alt = "";
+    image = photo;
+    old.before(image);
+    if (!reduced.matches && old.animate) {
+      const duration = parseFloat(getComputedStyle(gallery).getPropertyValue("--cs-photo-motion"));
+      const options = { duration, easing: "ease-out" };
+      image.animate({ transform: [`translateX(${direction * 4}%) scale(1.09)`, "none"] }, options);
+      await old.animate({ opacity: [1, 0] }, options).finished;
+    }
+    old.remove();
   }
 
-  function preload(url) {
-    if (pending.has(url)) return pending.get(url);
-    const request = new Promise(resolve => {
-      const image = new Image();
-      const timeout = window.setTimeout(() => finish(false), 12000);
-      let finished = false;
-      function finish(success) {
-        if (finished) return;
-        finished = true;
-        window.clearTimeout(timeout);
-        image.onload = image.onerror = null;
-        resolve(success);
-      }
-      image.onload = async () => {
-        try { await image.decode(); } catch (_) { /* onload already succeeded */ }
-        finish(true);
-      };
-      image.onerror = () => finish(false);
-      image.fetchPriority = 'low';
-      image.src = url;
-    });
-    pending.set(url, request);
-    request.then(success => { if (!success) pending.delete(url); });
-    return request;
-  }
-
-  function setLayer(layer, scene) {
-    // The browser selects the matching format, including during resizing.
-    layer.querySelector('source').srcset = `${base}${scene.desktop}`;
-    layer.querySelector('img').src = `${base}${scene.mobile}`;
-    layer.style.setProperty('--hero-mobile-focus', scene.focus);
-  }
-
-  function canPlay() {
-    return imagesReady && desktop.matches && !reducedMotion.matches && !document.hidden && inView;
-  }
-
-  function stop() {
-    generation++;
-    window.clearTimeout(timer);
-  }
-
-  function queue() {
-    window.clearTimeout(timer);
-    if (!canPlay()) return;
-    if (!order.length) shuffle();
-    void preload(imageUrl(order[0]));
-    const token = generation;
-    timer = window.setTimeout(async () => {
-      const scene = order.shift();
-      const loaded = await preload(imageUrl(scene));
-      if (token !== generation || !canPlay()) return;
-      if (loaded) {
-        const next = 1 - activeLayer;
-        setLayer(layers[next], scene);
-        try { await layers[next].querySelector('img').decode(); } catch (_) { queue(); return; }
-        if (token !== generation || !canPlay()) return;
-        layers[next].classList.add('is-active');
-        layers[activeLayer].classList.remove('is-active');
-        activeLayer = next;
-        currentScene = scene;
-      }
-      queue();
-    }, 2500);
-  }
-
-  function updatePlayback() {
-    stop();
-    // Warm the matching set again after switching between mobile and desktop.
-    if (imagesReady && desktop.matches) void preloadScenes();
-    queue();
-  }
-
-  function preloadScenes() {
-    return Promise.all(scenes.map(scene => preload(imageUrl(scene))));
-  }
-
-  window.carspotHeroImagesReady = desktop.matches ? preloadScenes() : Promise.resolve();
-  Promise.all([window.carspotImagesReady, window.carspotHeroImagesReady]).then(() => {
-    imagesReady = true;
-    updatePlayback();
+  toggle.hidden = false;
+  let start, swiped = false;
+  toggle.addEventListener("click", event => {
+    if (swiped && event.detail) return;
+    playing = !playing;
+    schedule();
   });
+  toggle.addEventListener("keydown", event => {
+    if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === "ArrowLeft" ? -1 : 1);
+  });
+  reduced.addEventListener("change", () => {
+    playing = !reduced.matches;
+    schedule();
+  });
+  document.addEventListener("visibilitychange", schedule);
+  if (dialog) new MutationObserver(schedule).observe(dialog, { attributes: true, attributeFilter: ["open"] });
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    schedule();
+  }).observe(gallery);
+  schedule();
 
-  document.addEventListener('visibilitychange', updatePlayback);
-  reducedMotion.addEventListener('change', updatePlayback);
-  desktop.addEventListener('change', updatePlayback);
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      inView = entries[0].isIntersecting;
-      updatePlayback();
-    });
-    observer.observe(hero);
-  }
-  window.addEventListener('pagehide', stop);
-  window.addEventListener('pageshow', updatePlayback);
-  updatePlayback();
+  gallery.addEventListener("pointerdown", event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    swiped = false;
+    start = event.clientX;
+  });
+  gallery.addEventListener("pointercancel", () => { start = undefined; });
+  gallery.addEventListener("pointerup", event => {
+    if (start === undefined || !event.isPrimary) return;
+    const distance = event.clientX - start;
+    start = undefined;
+    swiped = Math.abs(distance) > 48;
+    if (swiped) step(Math.sign(-distance));
+  });
 })();

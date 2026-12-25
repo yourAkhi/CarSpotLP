@@ -1,15 +1,383 @@
-/* Keep the existing desktop layout; use the download layout up to 700px. */
-.mobile-home {
-  display: none;
+/* Ein Einstieg für beide Ansichten. Auch das bisherige Download-Ziel nutzt
+   die kompakte Fassung, unabhängig von der tatsächlichen Fensterbreite. */
+.home-page { background: var(--cs-surface); }
+
+.home-page .container {
+  container: landing / inline-size;
 }
 
-@media (max-width: 700px) {
-  .home-page > .container,
-  .home-page > .skip-link {
-    display: none;
+#download:target {
+  max-width: 500px;
+  margin-inline: auto;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  align-items: center;
+  min-height: min(45cqw, 635px);
+  padding-block: var(--cs-gap-group);
+}
+
+.hero-copy { min-width: 0; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  font: var(--cs-button);
+  color: var(--cs-action);
+  margin-bottom: var(--cs-inset-card);
+}
+
+/* Der transparente Rand des Herzmarkers liefert den Abstand zum Text. */
+.eyebrow img { width: 30px; margin-inline-start: -6px; }
+
+/* Die zweizeilige Aussage skaliert wie das Titelmotiv im Katalog. */
+.hero h1 {
+  font: var(--cs-page);
+  font-size: clamp(2.25rem, 5.05cqw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+
+.hero h1 span { color: var(--cs-action); }
+
+.intro {
+  margin-block: var(--cs-gap-group) var(--cs-gap-section);
+  max-width: 24em;
+  color: var(--cs-muted);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.downloads, .store-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-gap-row);
+}
+
+.downloads a, .store-actions a {
+  display: grid;
+  align-items: center;
+  min-height: var(--cs-target);
+  max-width: 180px;
+  min-width: 0;
+  border-radius: var(--cs-radius-field);
+}
+
+/* Das Foto reicht bis zum Fensterrand, die Textachse bleibt am Seitenraster. */
+.scenes {
+  position: absolute;
+  inset: 0 max((100% - 100cqw) / 2, -300px) 0 auto;
+  width: min(46cqw, 840px);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+
+@container landing (width > 1800px) {
+  .scenes { border-radius: 0 var(--cs-radius-map) var(--cs-radius-map) 0; }
+}
+
+.scene {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 35% top;
+  mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 12%) 6%, rgb(0 0 0 / 90%) 22%, black 28%);
+  user-select: none;
+}
+
+/* Bei seitlich aufgenommenen Autos auch das Heck neben dem Handy zeigen. */
+.scene[src$="auth-bg-07.webp"], .scene[src$="auth-bg-23.webp"] {
+  width: 91%;
+  mask-image: linear-gradient(to right, transparent, black 18%);
+}
+
+.scene[src$="auth-bg-21.webp"] {
+  width: 84%;
+  mask-image: linear-gradient(to right, transparent, black 12%);
+}
+
+/* Die Statusleiste liegt über dem unveränderten Android-Screenshot. */
+.phone {
+  container-type: inline-size;
+  position: absolute;
+  left: 46.5%;
+  /* Ohne transform zentrieren, damit der Browser die Schrift nicht erneut glättet. */
+  inset-block: 0;
+  margin-block: auto;
+  height: fit-content;
+  width: 22%;
+  padding: .74%;
+  border-radius: 14% / 6.55%;
+  background:
+    linear-gradient(to bottom, transparent 10%, #292d33 10% 10.6%, transparent 10.6% 89.4%, #292d33 89.4% 90%, transparent 90%),
+    linear-gradient(115deg, #454b54, #d5d9de 5%, #646b74 12%, #262a31 29%, #adb5bd 48%, #434850 68%, #21262c 82%, #bac1ca 95%, #34373d);
+  box-shadow:
+    inset 0 0 0 1px #24272c, inset 0 0 0 2px #ffffff42,
+    0 2px 3px #10152033, 0 8px 16px -6px #10152055, 0 24px 40px -14px #0d203d59;
+  pointer-events: none;
+}
+
+.phone-screen {
+  position: relative;
+  overflow: hidden;
+  background: var(--cs-surface);
+  border-radius: 11.4% / 5.13%;
+  box-shadow: 0 0 0 2.15cqi #08090b, 0 0 0 2.55cqi #22252a;
+}
+
+.phone-screen img { width: 100%; }
+
+.phone-status {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: auto;
+  color: #17191c;
+  fill: currentColor;
+  stroke: none;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+.phone::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 4.3%;
+  transform: translate(-50%, -50%);
+  width: 3.85cqi;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 54% 37%, #526587 3%, #172334 16%, #07090c 42%, #171a20 72%);
+}
+
+.phone-keys::before, .phone-keys::after {
+  content: "";
+  position: absolute;
+  left: 99.8%;
+  top: 22%;
+  width: max(1.5px, 1.25cqi);
+  height: 14%;
+  border-radius: 0 2px 2px 0;
+  background: linear-gradient(#292d33, #9ea6b1 4%, #424750 15%, #353940 94%, #1e2125);
+  box-shadow: inset -1px 0 0 #15191eaa, 1px 1px 2px #0c152729;
+}
+
+.phone-keys::after { top: 40%; height: 8%; }
+
+.scene-toggle {
+  position: absolute;
+  inset: 0 0 0 25%;
+  touch-action: pan-y pinch-zoom;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scene-toggle:focus-visible { outline-color: white; outline-offset: -5px; }
+
+.store-close {
+  display: grid;
+  place-items: center;
+  width: var(--cs-target);
+  height: var(--cs-target);
+  border-radius: var(--cs-radius-field);
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding-block: clamp(28px, 3.5vw, 48px);
+}
+
+.features > div {
+  padding-inline: clamp(16px, 2.3vw, 32px);
+  text-align: center;
+}
+
+.features > div + div { border-inline-start: 1px solid var(--cs-line); }
+
+.features img {
+  object-fit: contain;
+  width: 100%;
+  max-width: 215px;
+  margin-inline: auto;
+  height: clamp(72px, 7.3vw, 100px);
+  margin-bottom: var(--cs-inset-card);
+}
+
+.features h2, .contact h2 {
+  font: var(--cs-title);
+  letter-spacing: var(--cs-track-heading);
+}
+
+.features p, .contact p {
+  margin-top: var(--cs-gap-tight);
+  color: var(--cs-muted);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.features p { max-width: 20rem; margin-inline: auto; }
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-gap-group);
+  background: var(--cs-field);
+  border-radius: var(--cs-radius-post);
+  padding-inline: clamp(24px, 4vw, 56px);
+  margin-bottom: clamp(32px, 5vw, 64px);
+}
+
+.contact > img {
+  align-self: flex-end;
+  width: 98px;
+  margin-top: var(--cs-gap-group);
+}
+
+.contact > div { padding-block: var(--cs-gap-group); }
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--cs-gap-section);
+  margin-left: auto;
+}
+
+.contact-links a {
+  display: flex;
+  gap: var(--cs-gap-tight);
+  align-items: center;
+  color: var(--cs-action);
+  text-decoration: none;
+  min-height: var(--cs-target);
+  font: var(--cs-button);
+}
+
+.contact-links a:hover { text-decoration: underline; }
+footer .mobile-contact { display: none; }
+
+@container landing (max-width: 1000px) {
+  .intro { margin-block: var(--cs-inset-card) var(--cs-gap-group); }
+  .features h2 { font-size: 1.125rem; }
+  .contact-links { flex-direction: column; flex-shrink: 0; }
+  .contact p { text-wrap: pretty; }
+}
+
+@container landing (max-width: 700px) {
+  .home-page header {
+    justify-content: center;
+    border: 0;
+    padding-block: calc(var(--cs-safe-top) + 10px) 0;
   }
 
-  .mobile-home {
-    display: grid;
+  .home-page .logo img { width: clamp(66px, 10svh, 90px); }
+  .header-links, .features, .contact:not(:target), .eyebrow { display: none; }
+  .contact:target {
+    display: block;
+    text-align: center;
+    padding: var(--cs-inset-card);
+    margin-block: var(--cs-gap-group);
+  }
+  .contact:target > img { display: none; }
+  .contact:target > div { align-items: center; padding-block: var(--cs-gap-tight); }
+  footer .mobile-contact { display: inline-flex; }
+
+  .home-page main { margin-block: auto; --gutter: clamp(16px, 5cqw, 24px); }
+
+  .hero {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    max-width: 460px;
+    gap: clamp(18px, 4svh, 32px);
+    padding-block: 18px 22px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 10.9cqw, 3.5rem);
+    line-height: 1.08;
+  }
+
+  .intro {
+    margin: clamp(10px, 1.7svh, 18px) auto clamp(16px, 2.8svh, 24px);
+    font-size: 1rem;
+    line-height: 1.45;
+    max-width: 23em;
+    text-wrap: balance;
+  }
+
+  .downloads { justify-content: center; gap: var(--cs-gap-buttons); }
+  .preview {
+    position: relative;
+    width: min(100%, 48svh);
+    aspect-ratio: 1.08;
+  }
+
+  .scenes {
+    inset: -5% calc((100% - 100cqw) / 2) -8% auto;
+    width: 74cqw;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 80%, transparent);
+  }
+
+  .scene { object-position: left top; mask-image: linear-gradient(to right, transparent, black 20%); }
+  .phone { left: -1%; width: 43%; padding: 1.44%; }
+  .home-page footer {
+    padding: var(--cs-gap-icon) var(--cs-gap-tight) calc(var(--cs-gap-icon) + var(--cs-safe-bottom));
+    justify-content: center;
+    column-gap: var(--cs-gap-row);
+    font-size: .8125rem;
+  }
+
+  .home-page footer > div:first-child { display: none; }
+  .footer-actions, .legal-row { column-gap: var(--cs-gap-row); }
+
+  @media (max-height: 680px) {
+    .hero { gap: 18px; padding-block: 10px 14px; }
+    .hero h1 { font-size: min(10.4cqw, 2.25rem); }
+    .intro { font-size: .9375rem; }
+    .preview { width: min(100%, 43svh); }
+    .home-page header { padding-top: calc(var(--cs-safe-top) + 4px); }
+    .home-page .logo img { width: 56px; }
+  }
+}
+
+/* Im kurzen Handy-Querformat bleibt die App im Mittelpunkt. */
+@media (max-height: 500px) and (max-width: 960px) {
+  .home-page header { padding-block: var(--cs-safe-top) 0; }
+  .home-page .logo img { width: 54px; }
+  .header-links, .features, .contact:not(:target), .eyebrow { display: none; }
+  footer .mobile-contact { display: inline-flex; }
+  .home-page footer { padding-block: 0 var(--cs-safe-bottom); }
+
+  @container landing (min-width: 501px) {
+    .home-page header { justify-content: flex-start; }
+    .hero {
+      display: grid;
+      position: relative;
+      padding-block: 12px;
+      min-height: max(215px, 100svh - 100px - var(--cs-safe-top) - var(--cs-safe-bottom));
+      max-width: none;
+      gap: 0;
+      text-align: left;
+    }
+
+    .hero h1 { font-size: min(5.1cqw, 2.375rem); }
+    .intro { margin-block: var(--cs-gap-row); font-size: .9375rem; }
+    .preview { position: static; aspect-ratio: auto; }
+    .scenes {
+      inset: 0 calc((100% - 100cqw) / 2) 0 auto;
+      width: 46cqw;
+      mask-image: none;
+    }
+    .phone { left: 48%; width: min(19%, 44svh - 48px); padding: min(.64%, 1.48svh - 1.6px); }
   }
 }
