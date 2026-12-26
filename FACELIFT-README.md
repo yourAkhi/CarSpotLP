@@ -9,6 +9,13 @@ Die statische Startseite in `index.html` verwendet den CarSpot-Designkatalog v1.
 - `download/index.html` leitet bestehende Aufrufe von `/download/` auf `/#download` weiter. Das Sprungziel begrenzt die Breite und aktiviert so auch auf einem großen Monitor die kompakte Ansicht.
 - Im [Download-Dialog](mockups/carspot-download.png) führt die gewählte Plattform direkt in den jeweiligen Store. „App laden“ bietet beide an. Die QR-Codes unter `assets/store-badges/` enthalten die jeweiligen Store-URLs oder `https://carspot.gg/download/`. Bei Änderungen der Links auch die QR-Codes aktualisieren.
 
+## Sprachauswahl
+
+- Die [Sprachauswahl](mockups/carspot-sprache.png) übernimmt die Reihenfolge, die Landesflaggen und die Sprachcodes aus dem CarSpot-Login. Unterstützt sind Deutsch, Englisch, Türkisch, Spanisch, Französisch, Italienisch, Portugiesisch und Arabisch. Deutsch ist die Ausgangssprache. Das Menü lässt sich auch mit Pfeiltasten, Pos1, Ende, Enter und Escape bedienen.
+- `language.js` merkt sich die ausgewählte Sprache im Browser unter `carspot_site_language`. Der URL-Parameter `lang` hat Vorrang, etwa in `/?lang=tr#download`. Interne Seitenlinks erhalten die Auswahl auch bei gesperrtem Speicher. Bei Arabisch wechselt die Leserichtung. Die originale App-Aufnahme bleibt auf Deutsch.
+- Die deutschen Seiten funktionieren ohne JavaScript. Übersetzungen in `i18n/` verwenden die deutschen Texte als Schlüssel, getrennt nach Textknoten. Leerraum wird zusammengefasst und bedingte Trennstriche werden beim Abgleich ignoriert. Bei Textänderungen die zugehörigen Schlüssel und Übersetzungen aktualisieren. Die allgemeinen Texte liegen in `site.js`, die übrigen Wörterbücher werden nur auf der jeweiligen Seite geladen.
+- Bei Änderungen der Website-Rechtstexte auch die Übersetzungen in `i18n/datenschutz.js` und `i18n/impressum.js` prüfen. Die Flaggen stammen aus `CarSpot/public/auth/flags/`, die Lizenz liegt unter `assets/flags/LICENSE.txt`.
+
 ## Quellen und Pflege
 
 - `site-shell.css` lädt den unveränderten Stand von `CarSpot/src/design-system/tokens.css` aus `assets/tokens.css`. Die Website verwendet Manrope einschließlich des statischen 800er-Schnitts aus `CarSpot/src/assets/consent/`. Die Lizenz liegt bei den Schriftdateien.

@@ -29,7 +29,7 @@ html:has(#store-modal[open]) { overflow: hidden; }
 .store-close {
   position: absolute;
   top: var(--cs-gap-row);
-  right: var(--cs-gap-row);
+  inset-inline-end: var(--cs-gap-row);
   background: var(--cs-field);
 }
 

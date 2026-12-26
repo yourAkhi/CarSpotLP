@@ -45,6 +45,14 @@
 
 .hero h1 span { color: var(--cs-action); }
 
+/* Im Arabischen bleibt das Foto mit dem Smartphone rechts neben dem Text. */
+:root[dir="rtl"] .hero { direction: ltr; }
+:root[dir="rtl"] .hero-copy { direction: rtl; }
+:root[dir="rtl"] .hero h1 { line-height: 1.28; letter-spacing: normal; }
+:root[dir="rtl"] .downloads { justify-content: flex-end; }
+:root[dir="rtl"] .contact-links { margin-right: auto; margin-left: 0; }
+:is(:lang(fr), :lang(tr)) .hero h1 { font-size: clamp(1.7rem, 3.65cqw, 3.1rem); }
+
 .intro {
   margin-block: var(--cs-gap-group) var(--cs-gap-section);
   max-width: 24em;
@@ -273,12 +281,16 @@ footer .mobile-contact { display: none; }
 
 @container landing (max-width: 700px) {
   .home-page header {
+    position: relative;
     justify-content: center;
     border: 0;
     padding-block: calc(var(--cs-safe-top) + 10px) 0;
   }
 
   .home-page .logo img { width: clamp(66px, 10svh, 90px); }
+  .home-page .language-picker { position: absolute; right: var(--gutter); }
+  :root[dir="rtl"] .language-picker { left: var(--gutter); right: auto; }
+  .home-page .language-trigger { padding-inline: 9px; gap: 5px; }
   .header-links, .features, .contact:not(:target), .eyebrow { display: none; }
   .contact:target {
     display: block;
@@ -315,7 +327,8 @@ footer .mobile-contact { display: none; }
     text-wrap: balance;
   }
 
-  .downloads { justify-content: center; gap: var(--cs-gap-buttons); }
+  :is(:lang(fr), :lang(tr)) .hero h1 { font-size: clamp(1.5rem, 7.7cqw, 2.65rem); }
+  .downloads, :root[dir="rtl"] .downloads { justify-content: center; gap: var(--cs-gap-buttons); }
   .preview {
     position: relative;
     width: min(100%, 48svh);
@@ -359,7 +372,8 @@ footer .mobile-contact { display: none; }
   .home-page footer { padding-block: 0 var(--cs-safe-bottom); }
 
   @container landing (min-width: 501px) {
-    .home-page header { justify-content: flex-start; }
+    .home-page header { justify-content: space-between; }
+    .home-page .language-picker { position: relative; left: auto; right: auto; }
     .hero {
       display: grid;
       position: relative;
@@ -371,6 +385,8 @@ footer .mobile-contact { display: none; }
     }
 
     .hero h1 { font-size: min(5.1cqw, 2.375rem); }
+    :is(:lang(fr), :lang(tr)) .hero h1 { font-size: min(3.75cqw, 2rem); }
+    :root[dir="rtl"] .hero-copy { text-align: right; }
     .intro { margin-block: var(--cs-gap-row); font-size: .9375rem; }
     .preview { position: static; aspect-ratio: auto; }
     .scenes {

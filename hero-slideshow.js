@@ -4,6 +4,7 @@
   const toggle = gallery.querySelector(".scene-toggle");
   const status = gallery.querySelector('[role="status"]');
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const { t } = window.carspotI18n;
   let image = gallery.querySelector(".scene");
   const dialog = document.querySelector("#store-modal");
   const interval = 2500;
@@ -59,7 +60,7 @@
 
   function schedule() {
     stopTimers();
-    toggle.setAttribute("aria-label", playing ? "Bildwechsel pausieren" : "Bildwechsel starten");
+    toggle.setAttribute("aria-label", t(playing ? "Bildwechsel pausieren" : "Bildwechsel starten"));
     if (!canAdvance()) return;
     // Nach dem Übergang nur das nächste Motiv vorladen.
     preloadTimer = setTimeout(() => {
@@ -81,7 +82,7 @@
       if (index !== requested) return;
       if (!automatic) {
         requested = current;
-        status.textContent = "Das Foto konnte nicht geladen werden.";
+        status.textContent = t("Das Foto konnte nicht geladen werden.");
       }
       schedule();
       return;
@@ -94,7 +95,11 @@
     schedule();
     if (index === current) return;
     current = index;
-    if (!automatic) status.textContent = `Foto ${index + 1} von ${scenes.length}. ${photo.alt}`;
+    photo.alt = t(scenes[index][1]);
+    if (!automatic) {
+      const progress = t("Foto {index} von {total}.").replace("{index}", index + 1).replace("{total}", scenes.length);
+      status.textContent = progress + " " + photo.alt;
+    }
     const old = image;
     old.alt = "";
     image = photo;
@@ -108,6 +113,12 @@
     old.remove();
   }
 
+  image.alt = t(scenes[current][1]);
+  document.addEventListener("carspot:languagechange", () => {
+    image.alt = t(scenes[current][1]);
+    status.textContent = "";
+    schedule();
+  });
   toggle.hidden = false;
   let start, swiped = false;
   toggle.addEventListener("click", event => {

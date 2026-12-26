@@ -21,8 +21,8 @@
       actions.append(link);
     }
     qr.src = `assets/store-badges/qr-${store}.svg`;
-    qr.alt = store === "all" ? "QR-Code zur CarSpot-Downloadseite"
-      : store === "ios" ? "QR-Code zum App Store" : "QR-Code zu Google Play";
+    qr.alt = window.carspotI18n.t(store === "all" ? "QR-Code zur CarSpot-Downloadseite"
+      : store === "ios" ? "QR-Code zum App Store" : "QR-Code zu Google Play");
     dialog.showModal();
     dialog.scrollTop = 0;
   }

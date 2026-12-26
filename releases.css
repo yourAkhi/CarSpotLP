@@ -38,6 +38,11 @@
   max-inline-size: 31rem;
 }
 
+:root[dir="rtl"] .release-hero {
+  background-image: linear-gradient(to left, var(--cs-surface) 35%, transparent), url("assets/profile-setup-area-map.svg");
+  background-position: left center;
+}
+
 .release-label {
   color: var(--cs-info);
   font: var(--cs-label);
