@@ -117,20 +117,48 @@
   container-type: inline-size;
   position: absolute;
   left: 46.5%;
-  /* Ohne transform zentrieren, damit der Browser die Schrift nicht erneut glättet. */
+  /* Die vertikale Zentrierung bleibt unabhängig vom Blickwinkel. */
   inset-block: 0;
   margin-block: auto;
   height: fit-content;
   width: 22%;
   padding: .74%;
   border-radius: 14% / 6.55%;
+  pointer-events: none;
+}
+
+/* Nur in der gedrehten Ansicht sind die linke Gehäuseseite und der Glasreflex sichtbar. */
+.phone::before, .phone-screen::after {
+  content: var(--phone-detail, none);
+  position: absolute;
+  border-radius: inherit;
+}
+
+.phone::before {
+  inset: .6% 0;
+  transform: translateX(-3.4%);
+  background:
+    linear-gradient(to right, #0007, #ffffff50 .7%, transparent 1.15%, #0001 2.75%, #0009 3.4%),
+    linear-gradient(to bottom,
+      #242930, #454b54 1.4%, #d2d7dd 3.3%, #fff 4%, #959ca6 5.2%, #424750 7.5%,
+      #484e56 9.5%, #191c21 9.5% 10.1%, #4b5057 10.1%, #808793 26%, #4d525c 48%,
+      #272a32 70%, #363b42 89.9%, #171a20 89.9% 90.5%, #3b4149 90.5%,
+      #5b606b 94%, #bcc3ce 96.6%, #383d44 98.7%, #15181f);
+  box-shadow:
+    inset .32cqi 0 #181d21, inset .7cqi 0 #ffffff35,
+    -1cqi 1.5cqi 3cqi -1cqi #14171c38, -2cqi 9cqi 13cqi -4cqi #161a2433;
+}
+
+.phone-keys {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
   background:
     linear-gradient(to bottom, transparent 10%, #292d33 10% 10.6%, transparent 10.6% 89.4%, #292d33 89.4% 90%, transparent 90%),
     linear-gradient(115deg, #454b54, #d5d9de 5%, #646b74 12%, #262a31 29%, #adb5bd 48%, #434850 68%, #21262c 82%, #bac1ca 95%, #34373d);
   box-shadow:
     inset 0 0 0 1px #24272c, inset 0 0 0 2px #ffffff42,
     0 2px 3px #10152033, 0 8px 16px -6px #10152055, 0 24px 40px -14px #0d203d59;
-  pointer-events: none;
 }
 
 .phone-screen {
@@ -142,6 +170,12 @@
 }
 
 .phone-screen img { width: 100%; }
+
+.phone-screen::after {
+  inset: 0;
+  background: linear-gradient(112deg, #fff2, #ffffff09 22%, transparent 24%);
+  box-shadow: inset 0 0 .45cqi .12cqi #0002, inset .15cqi .15cqi .18cqi #fffd;
+}
 
 .phone-status {
   position: absolute;
@@ -341,7 +375,15 @@ footer .mobile-contact { display: none; }
   }
 
   .scene { object-position: left top; mask-image: linear-gradient(to right, transparent, black 20%); }
-  .phone { left: -1%; width: 43%; padding: 1.44%; }
+  .phone {
+    left: 0;
+    width: 43%;
+    padding: 1.44%;
+    --phone-detail: "";
+    transform: perspective(165cqw) rotateY(15deg);
+  }
+  .phone-keys::before, .phone-keys::after { display: none; }
+
   .home-page footer {
     padding: var(--cs-gap-icon) var(--cs-gap-tight) calc(var(--cs-gap-icon) + var(--cs-safe-bottom));
     justify-content: center;
@@ -393,6 +435,13 @@ footer .mobile-contact { display: none; }
       width: 46cqw;
       mask-image: none;
     }
-    .phone { left: 48%; width: min(19%, 44svh - 48px); padding: min(.64%, 1.48svh - 1.6px); }
+    .phone {
+      left: 48%;
+      width: min(19%, 44svh - 48px);
+      padding: min(.64%, 1.48svh - 1.6px);
+      --phone-detail: "";
+      transform: perspective(75cqw) rotateY(15deg);
+    }
+    .phone-keys::before, .phone-keys::after { display: none; }
   }
 }
