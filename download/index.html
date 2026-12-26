@@ -5,7 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>CarSpot für iOS und Android</title>
   <meta name="robots" content="noindex,follow">
-  <meta http-equiv="refresh" content="0;url=../#download">
+  <script>
+    const lang = new URLSearchParams(location.search).get("lang");
+    const query = /^(de|en|tr|es|fr|it|pt|ar)$/.test(lang) ? "?lang=" + lang : "";
+    location.replace("../" + query + "#download");
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=../#download"></noscript>
   <link rel="canonical" href="https://carspot.gg/">
 </head>
 <body>

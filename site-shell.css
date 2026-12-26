@@ -162,6 +162,8 @@ a, button { touch-action: manipulation; }
 
 .header-links {
   display: flex;
+  flex: 1 1 0;
+  justify-content: flex-end;
   align-items: center;
   flex-wrap: wrap;
   gap: var(--cs-gap-tight) clamp(18px, 3vw, 42px);
@@ -223,7 +225,6 @@ footer > div:first-child { margin-inline-end: auto; }
 }
 
 /* Sprachauswahl wie im CarSpot-Login. */
-.header-links { margin-inline-start: auto; }
 .language-picker {
   position: relative;
   z-index: calc(var(--cs-layer-dialog) + 1);

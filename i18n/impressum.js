@@ -1,5 +1,5 @@
 // Die deutschen Schlüssel entsprechen den Originaltexten der Seite.
-Object.assign(window.carspotTexts, {
+if (window.carspotTexts) Object.assign(window.carspotTexts, {
   "Anbieter und Verantwortlicher für den Inhalt": {
     "en": "Service provider and person responsible for content",
     "tr": "Hizmet sağlayıcı ve içerikten sorumlu kişi",

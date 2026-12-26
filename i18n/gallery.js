@@ -1,5 +1,5 @@
 // Die deutschen Schlüssel entsprechen den Originaltexten der Seite.
-Object.assign(window.carspotTexts, {
+if (window.carspotTexts) Object.assign(window.carspotTexts, {
   "Schwarzes Coupé über den Wolken im letzten Sonnenlicht": {
     "en": "Black coupé above the clouds in the last rays of sunlight",
     "tr": "Günün son ışıklarında bulutların üzerinde siyah bir coupé",

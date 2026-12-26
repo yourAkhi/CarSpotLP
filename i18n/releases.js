@@ -1,5 +1,5 @@
 // Die deutschen Schlüssel entsprechen den Originaltexten der Seite.
-Object.assign(window.carspotTexts, {
+if (window.carspotTexts) Object.assign(window.carspotTexts, {
   "CarSpot – Releases": {
     "en": "CarSpot – Release notes",
     "tr": "CarSpot – Sürüm notları",

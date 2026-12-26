@@ -1,5 +1,5 @@
 // Die deutschen Schlüssel entsprechen den Originaltexten der Seite.
-Object.assign(window.carspotTexts, {
+if (window.carspotTexts) Object.assign(window.carspotTexts, {
   "Datenschutzerklärung für Website und CarSpot App": {
     "en": "Privacy policy for the website and the CarSpot app",
     "tr": "Web sitesi ve CarSpot uygulaması için gizlilik politikası",

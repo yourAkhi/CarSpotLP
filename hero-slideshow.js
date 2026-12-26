@@ -4,7 +4,7 @@
   const toggle = gallery.querySelector(".scene-toggle");
   const status = gallery.querySelector('[role="status"]');
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const { t } = window.carspotI18n;
+  const t = window.carspotI18n?.t ?? (key => key);
   let image = gallery.querySelector(".scene");
   const dialog = document.querySelector("#store-modal");
   const interval = 2500;
@@ -58,6 +58,23 @@
     clearTimeout(preloadTimer);
   }
 
+  async function waitForPhoto(photo) {
+    let timeout;
+    try {
+      const ready = photo.decode ? photo.decode() : new Promise((resolve, reject) => {
+        if (photo.complete) return photo.naturalWidth ? resolve() : reject();
+        photo.onload = resolve;
+        photo.onerror = reject;
+      });
+      await Promise.race([ready, new Promise((_, reject) => {
+        timeout = setTimeout(reject, 10000);
+      })]);
+    } finally {
+      clearTimeout(timeout);
+      photo.onload = photo.onerror = null;
+    }
+  }
+
   function schedule() {
     stopTimers();
     toggle.setAttribute("aria-label", t(playing ? "Bildwechsel pausieren" : "Bildwechsel starten"));
@@ -77,13 +94,11 @@
     const photo = loadPhoto(index);
     prepared = undefined;
     try {
-      await photo.decode();
+      await waitForPhoto(photo);
     } catch {
       if (index !== requested) return;
-      if (!automatic) {
-        requested = current;
-        status.textContent = t("Das Foto konnte nicht geladen werden.");
-      }
+      // Beim nächsten Schritt das fehlerhafte Bild überspringen, auch bei manueller Bedienung.
+      if (!automatic) status.textContent = t("Das Foto konnte nicht geladen werden.");
       schedule();
       return;
     }
@@ -93,13 +108,13 @@
       return;
     }
     schedule();
-    if (index === current) return;
-    current = index;
     photo.alt = t(scenes[index][1]);
     if (!automatic) {
       const progress = t("Foto {index} von {total}.").replace("{index}", index + 1).replace("{total}", scenes.length);
       status.textContent = progress + " " + photo.alt;
     }
+    if (index === current) return;
+    current = index;
     const old = image;
     old.alt = "";
     image = photo;

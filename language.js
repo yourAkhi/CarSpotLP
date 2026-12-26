@@ -6,7 +6,7 @@
   ];
   const supported = code => languages.some(([id]) => id === code);
   const header = document.querySelector(".container > header");
-  if (!header) return;
+  if (!header || !window.carspotTexts) return;
 
   const storageKey = "carspot_site_language";
   const urlLanguage = new URL(location.href).searchParams.get("lang");
@@ -108,14 +108,16 @@
         badge.src = `assets/store-badges/${name}-${language}.svg`;
       }
     }
+    // Ein explizites ?lang=de muss auch auf der Zielseite die gespeicherte Sprache übersteuern.
+    const keepLanguage = language !== "de" || new URL(location.href).searchParams.get("lang") === "de";
     for (const link of document.querySelectorAll("header a[href], footer a[href], .cookie-banner a[href], .release-link")) {
       const href = link.getAttribute("href");
       if (!/^\/?[\w-]+\.html(?:[?#]|$)/.test(href)) continue;
       const [path, hash] = href.split("#");
       const [page, search] = path.split("?");
       const query = new URLSearchParams(search);
-      if (language === "de") query.delete("lang");
-      else query.set("lang", language);
+      if (keepLanguage) query.set("lang", language);
+      else query.delete("lang");
       link.setAttribute("href", page + (query.toString() ? "?" + query : "") + (hash ? "#" + hash : ""));
     }
     document.dispatchEvent(new CustomEvent("carspot:languagechange", { detail: language }));

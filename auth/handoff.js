@@ -1,6 +1,7 @@
 (() => {
   'use strict';
-  const isReset = location.pathname.replace(/\/$/, '') === '/auth/reset-password';
+  const path = location.pathname.replace(/\/(?:index\.html)?$/, '');
+  const isReset = path === '/auth/reset-password';
   const query = new URLSearchParams(location.search);
   const hash = new URLSearchParams(location.hash.slice(1));
   const keys = ['token_hash', 'code', 'access_token', 'refresh_token', 'type', 'error', 'error_description'];
@@ -13,7 +14,8 @@
   const refresh = get('refresh_token');
   const code = get('code');
   const variants = Number(!!token) + Number(!!code) + Number(!!(access || refresh));
-  const valid = !repeated && !get('error') && !get('error_description') && variants === 1 &&
+  const valid = (isReset || path === '/auth/email-confirm') &&
+    !repeated && !get('error') && !get('error_description') && variants === 1 &&
     (!type || type === expectedType || (!isReset && type === 'signup')) &&
     (!token || /^[a-zA-Z0-9_-]{16,2048}$/.test(token)) && (!code || code.length <= 2048) &&
     (!(access || refresh) || (access && refresh && type && access.length <= 16384 && refresh.length <= 4096));

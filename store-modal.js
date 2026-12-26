@@ -5,6 +5,7 @@
   const actions = dialog.querySelector(".store-actions");
   const qr = dialog.querySelector(".store-qr img");
   const badges = document.querySelectorAll(".downloads a");
+  const t = window.carspotI18n?.t ?? (key => key);
   let trigger;
 
   function open(event) {
@@ -21,7 +22,7 @@
       actions.append(link);
     }
     qr.src = `assets/store-badges/qr-${store}.svg`;
-    qr.alt = window.carspotI18n.t(store === "all" ? "QR-Code zur CarSpot-Downloadseite"
+    qr.alt = t(store === "all" ? "QR-Code zur CarSpot-Downloadseite"
       : store === "ios" ? "QR-Code zum App Store" : "QR-Code zu Google Play");
     dialog.showModal();
     dialog.scrollTop = 0;
@@ -34,5 +35,8 @@
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => trigger?.focus({ preventScroll: true }));
+  dialog.addEventListener("close", () => {
+    // Der Browser kann den Fokus bereits zurückgegeben haben.
+    if (document.activeElement === document.body) trigger?.focus({ preventScroll: true });
+  });
 })();

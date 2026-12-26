@@ -6,7 +6,7 @@ Die statische Startseite in `index.html` verwendet den CarSpot-Designkatalog v1.
 
 - Die [Desktopansicht](mockups/carspot-desktop.png) enthält die Navigation, den App-Download, eine Fotogalerie, die Bereiche „Spots“, „Cars“ und „Community“ sowie den Kontaktbereich.
 - Die [Mobilansicht](mockups/carspot-mobil.png) verwendet denselben Titel, dieselben Store-Links und dieselbe App-Aufnahme. Bis 700 px Inhaltsbreite sowie im kurzen Querformat bis 960 × 500 px bleibt die Seite auf den Download ausgerichtet. Der direkte Kontaktlink `#kontakt` zeigt auch mobil die Kontaktmöglichkeiten.
-- `download/index.html` leitet bestehende Aufrufe von `/download/` auf `/#download` weiter. Das Sprungziel begrenzt die Breite und aktiviert so auch auf einem großen Monitor die kompakte Ansicht.
+- `download/index.html` leitet bestehende Aufrufe von `/download/` auf `/#download` weiter. Mit JavaScript bleibt ein unterstützter `lang`-Parameter erhalten. Das Sprungziel begrenzt die Breite und aktiviert so auch auf einem großen Monitor die kompakte Ansicht.
 - Im [Download-Dialog](mockups/carspot-download.png) führt die gewählte Plattform direkt in den jeweiligen Store. „App laden“ bietet beide an. Die QR-Codes unter `assets/store-badges/` enthalten die jeweiligen Store-URLs oder `https://carspot.gg/download/`. Bei Änderungen der Links auch die QR-Codes aktualisieren.
 
 ## Sprachauswahl
@@ -29,3 +29,12 @@ Die statische Startseite in `index.html` verwendet den CarSpot-Designkatalog v1.
 ## Prüfpunkte
 
 Kompaktansicht und volle Ansicht bei 700 und 701 px sowie 320 × 568, 390 × 867, 430 × 932 und im Querformat prüfen. Bei 150 % Schrift und mit Systemabständen auf Umbrüche achten. Beide Stores, Escape, Rückkehr zum Auslöser, Cookie-Hinweis, Rechtslinks, Tastaturbedienung und Fotowechsel mit reduzierter Bewegung prüfen.
+
+## Öffentliche CarSpot Builds
+
+Für die statische Website sind die fertigen Dateien in `_carspot-builds/` eingecheckt. Die Regel in `_redirects` liefert diese Ansicht für `/id/<Name>`, `/id/<Name>/<Nummer>` und `/id/<Name>?view=builds` aus. Ein einfacher lokaler HTTP-Server setzt diese Regel nicht um.
+
+- `node scripts/verify-website.cjs` prüft die Website und die öffentliche Garage mit lokalen Testdaten, einschließlich blockiertem Speicher, fehlerhaften Bildern, erneutem Laden und Sprachwechsel. Der Test verwendet Chrome und sucht `playwright-core` hier oder in `../CarSpot`. Mit passenden Playwright-Browsern funktionieren auch die Argumente `firefox` und `webkit`.
+- Für eine neue Garage aus dem benachbarten Projekt `../CarSpot` mit installierten Abhängigkeiten und öffentlicher Web-Konfiguration unter Node 24 `node scripts/build-web-garage.mjs` ausführen. Das Skript nutzt die Vite-Konfiguration des App-Projekts, passt die Sprachwahl nur während des Website-Builds an und übernimmt die erzeugten Dateien und Verweise. Frühere Bundles bleiben für offene Tabs erhalten. Bei neuen unversionierten Fahrzeugbildern oder Schriftarten auch die entsprechenden Dateien aus dem öffentlichen Web-Garage-Export übernehmen.
+- Die Garage bevorzugt einen gültigen URL-Parameter `lang`, dann `carspot_site_language`, dann den bisherigen Schlüssel `carspot_language`. Ohne Zugriff auf den Speicher bleibt die URL-Auswahl nutzbar. Die Standardsprache ist Deutsch.
+- Nach einem Update zusätzlich in `../CarSpot` mit `node scripts/qa/verify-web-garage.mjs --root ../CarSpotLP` die Detailansicht, Fahrzeugdaten, Umbauten, Galerie und Garage in allen acht Sprachen prüfen.
