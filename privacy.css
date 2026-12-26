@@ -85,7 +85,6 @@
 }
 
 .privacy-toc a:is(:hover, :active) {
-  background: var(--cs-selected);
   text-decoration: underline;
 }
 

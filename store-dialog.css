@@ -33,7 +33,7 @@ html:has(#store-modal[open]) { overflow: hidden; }
   background: var(--cs-field);
 }
 
-.store-close:is(:hover, :active) { background: var(--cs-selected); }
+.store-close:is(:hover, :active) { color: var(--cs-action-pressed); }
 .store-yoshi { width: 110px; margin: 0 auto var(--cs-inset-card); }
 
 #store-title {

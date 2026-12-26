@@ -42,7 +42,10 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 /* Beim Öffnen der Sprachauswahl bleibt der Platz der Scrollleiste reserviert. */
-html { scrollbar-gutter: stable; }
+html {
+  scrollbar-gutter: stable;
+  -webkit-tap-highlight-color: transparent;
+}
 [hidden] { display: none !important; }
 body, h1, h2, h3, h4, h5, h6, p, ul { margin: 0; }
 
@@ -286,8 +289,10 @@ html:has(.language-backdrop:not([hidden])) { overflow: hidden; }
   text-align: start;
 }
 #language-menu img { width: 28px; height: 21px; flex: none; border-radius: 5px; box-shadow: 0 0 0 1px #14274714; }
-#language-menu button:hover, .language-trigger:hover { background: var(--cs-field); }
-#language-menu button[aria-checked="true"] { background: var(--cs-selected); color: var(--cs-action); font-weight: 800; }
+@media (hover: hover) {
+  #language-menu button:hover, .language-trigger:hover span { color: var(--cs-action); }
+}
+#language-menu button[aria-checked="true"] { color: var(--cs-action); font-weight: 800; }
 #language-menu svg {
   width: 19px;
   height: 19px;
