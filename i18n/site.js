@@ -387,14 +387,23 @@ window.carspotTexts = {
     "pt": "Obrigado pelo teu apoio!",
     "ar": "شكرًا لدعمك!"
   },
-  "In CarSpot sind unzählige Stunden Entwicklung, viele Tests und eine große Portion Herzblut geflossen. Jeder Download, jedes Feedback und jeder geteilte Spot hilft dabei, das Projekt weiter wachsen zu lassen. Danke, dass du ein Teil davon bist! 🥹😊 LOS GEHT'S! 😎": {
-    "en": "Countless hours of development, lots of testing and a whole lot of heart went into CarSpot. Every download, every bit of feedback and every spot you share helps the project grow. Thanks for being part of it! 🥹😊 LET’S GO! 😎",
-    "tr": "CarSpot’a sayısız saat emek verdik, bol bol test yaptık ve tüm kalbimizi koyduk. Her indirme, her geri bildirim ve paylaşılan her çekim noktası projenin büyümesine katkı sağlıyor. Bu projenin bir parçası olduğun için teşekkürler! 🥹😊 HAYDİ BAŞLAYALIM! 😎",
-    "es": "Detrás de CarSpot hay incontables horas de desarrollo, muchas pruebas y muchísima ilusión. Cada descarga, cada comentario y cada spot que compartes ayudan a que el proyecto siga creciendo. ¡Gracias por formar parte de él! 🥹😊 ¡VAMOS! 😎",
-    "fr": "CarSpot, c’est d’innombrables heures de développement, beaucoup de tests et surtout beaucoup de passion. Chaque téléchargement, chaque retour et chaque spot partagé aident le projet à grandir. Merci de faire partie de l’aventure ! 🥹😊 C’EST PARTI ! 😎",
-    "it": "Dietro CarSpot ci sono innumerevoli ore di sviluppo, tanti test e tantissima passione. Ogni download, ogni feedback e ogni spot condiviso aiutano il progetto a crescere. Grazie di farne parte! 🥹😊 SI PARTE! 😎",
-    "pt": "Dedicámos ao CarSpot inúmeras horas de desenvolvimento, muitos testes e uma enorme dose de paixão. Cada transferência, cada sugestão e cada spot que partilhas ajudam o projeto a continuar a crescer. Obrigado por fazeres parte dele! 🥹😊 VAMOS A ISSO! 😎",
-    "ar": "وضعنا في CarSpot ساعات لا تُحصى من التطوير والكثير من الاختبارات وقدرًا كبيرًا من الشغف. كل تنزيل وكل ملاحظة وكل موقع تصوير تشاركه يساعد المشروع على مواصلة النمو. شكرًا لأنك جزء منه! 🥹😊 هيا ننطلق! 😎"
+  "In CarSpot sind unzählige Stunden Entwicklung, viele Tests und eine große Portion Herzblut geflossen. Jeder Download, jedes Feedback und jeder geteilte Spot hilft dabei, das Projekt weiter wachsen zu lassen. Danke, dass du ein Teil davon bist! 🥹😊": {
+    "en": "Countless hours of development, lots of testing and a whole lot of heart went into CarSpot. Every download, every bit of feedback and every spot you share helps the project grow. Thanks for being part of it! 🥹😊",
+    "tr": "CarSpot’a sayısız saat emek verdik, bol bol test yaptık ve tüm kalbimizi koyduk. Her indirme, her geri bildirim ve paylaşılan her çekim noktası projenin büyümesine katkı sağlıyor. Bu projenin bir parçası olduğun için teşekkürler! 🥹😊",
+    "es": "Detrás de CarSpot hay incontables horas de desarrollo, muchas pruebas y muchísima ilusión. Cada descarga, cada comentario y cada spot que compartes ayudan a que el proyecto siga creciendo. ¡Gracias por formar parte de él! 🥹😊",
+    "fr": "CarSpot, c’est d’innombrables heures de développement, beaucoup de tests et surtout beaucoup de passion. Chaque téléchargement, chaque retour et chaque spot partagé aident le projet à grandir. Merci de faire partie de l’aventure ! 🥹😊",
+    "it": "Dietro CarSpot ci sono innumerevoli ore di sviluppo, tanti test e tantissima passione. Ogni download, ogni feedback e ogni spot condiviso aiutano il progetto a crescere. Grazie di farne parte! 🥹😊",
+    "pt": "Dedicámos ao CarSpot inúmeras horas de desenvolvimento, muitos testes e uma enorme dose de paixão. Cada transferência, cada sugestão e cada spot que partilhas ajudam o projeto a continuar a crescer. Obrigado por fazeres parte dele! 🥹😊",
+    "ar": "وضعنا في CarSpot ساعات لا تُحصى من التطوير والكثير من الاختبارات وقدرًا كبيرًا من الشغف. كل تنزيل وكل ملاحظة وكل موقع تصوير تشاركه يساعد المشروع على مواصلة النمو. شكرًا لأنك جزء منه! 🥹😊"
+  },
+  "LOS GEHT'S! 😎": {
+    "en": "LET’S GO! 😎",
+    "tr": "HAYDİ BAŞLAYALIM! 😎",
+    "es": "¡VAMOS! 😎",
+    "fr": "C’EST PARTI ! 😎",
+    "it": "SI PARTE! 😎",
+    "pt": "VAMOS A ISSO! 😎",
+    "ar": "هيا ننطلق! 😎"
   },
   "Scanne den Code mit deinem Handy oder öffne den Store direkt.": {
     "en": "Scan the code with your phone or open the store directly.",
