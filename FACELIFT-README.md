@@ -1,6 +1,6 @@
 ﻿# CarSpot Website
 
-Die statische Startseite in `index.html` verwendet den CarSpot-Designkatalog v1.1 vom 25. Dezember 2027. Sie lässt sich ohne Installation öffnen. Für lokale Tests der Weiterleitung und aller Links im Projektordner `python -m http.server 8080 --bind 127.0.0.1` starten und [die Startseite](http://127.0.0.1:8080/) aufrufen.
+Die statische Startseite in `index.html` verwendet den CarSpot-Designkatalog v1.1 vom 25. Dezember 2026. Sie lässt sich ohne Installation öffnen. Für lokale Tests der Weiterleitung und aller Links im Projektordner `python -m http.server 8080 --bind 127.0.0.1` starten und [die Startseite](http://127.0.0.1:8080/) aufrufen.
 
 ## Darstellung
 
