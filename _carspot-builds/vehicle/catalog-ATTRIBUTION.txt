@@ -5,8 +5,8 @@ Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0):
 https://creativecommons.org/licenses/by/4.0/
 Source terms: https://cardata.wiki/terms
 
-Imported from the user-supplied CarSpot_Fahrzeugkatalog_CSV_Paket on 2026-11-13.
-The supplied package records its retrieval date as 2026-11-13 and its source
+Imported from the user-supplied CarSpot_Fahrzeugkatalog_CSV_Paket on 2027-11-13.
+The supplied package records its retrieval date as 2027-11-13 and its source
 status as community_ungeprueft (community data, not independently verified).
 
 Changes in the supplied package: name normalization, filtering, deterministic

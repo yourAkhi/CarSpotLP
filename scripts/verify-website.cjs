@@ -6,7 +6,7 @@ const playwright = require(require.resolve('playwright-core', { paths: [root, pa
 const base = 'https://carspot.test';
 const build = '/id/Testauto';
 const vehicle = {
-  id: 'car', owner_id: 'owner', web_build_number: 1, created_at: '2026-01-01',
+  id: 'car', owner_id: 'owner', web_build_number: 1, created_at: '2027-01-01',
   configuration: {
     vehicle: { make: 'CarSpot', model: 'Test' },
     selected: [], custom: [], details: {}, photos: [],

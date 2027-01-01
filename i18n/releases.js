@@ -549,14 +549,14 @@ if (window.carspotTexts) Object.assign(window.carspotTexts, {
     "pt": "Versão 2.3",
     "ar": "الإصدار 2.3"
   },
-  "14. August 2026": {
-    "en": "August 14, 2026",
-    "tr": "14 Ağustos 2026",
-    "es": "14 de agosto de 2026",
-    "fr": "14 août 2026",
-    "it": "14 agosto 2026",
-    "pt": "14 de agosto de 2026",
-    "ar": "14 أغسطس 2026"
+  "14. August 2027": {
+    "en": "August 14, 2027",
+    "tr": "14 Ağustos 2027",
+    "es": "14 de agosto de 2027",
+    "fr": "14 août 2027",
+    "it": "14 agosto 2027",
+    "pt": "14 de agosto de 2027",
+    "ar": "14 أغسطس 2027"
   },
   "Zuverlässiger unterwegs.": {
     "en": "More reliable on the go.",
@@ -603,14 +603,14 @@ if (window.carspotTexts) Object.assign(window.carspotTexts, {
     "pt": "Versão 2.2",
     "ar": "الإصدار 2.2"
   },
-  "13. August 2026": {
-    "en": "August 13, 2026",
-    "tr": "13 Ağustos 2026",
-    "es": "13 de agosto de 2026",
-    "fr": "13 août 2026",
-    "it": "13 agosto 2026",
-    "pt": "13 de agosto de 2026",
-    "ar": "13 أغسطس 2026"
+  "13. August 2027": {
+    "en": "August 13, 2027",
+    "tr": "13 Ağustos 2027",
+    "es": "13 de agosto de 2027",
+    "fr": "13 août 2027",
+    "it": "13 agosto 2027",
+    "pt": "13 de agosto de 2027",
+    "ar": "13 أغسطس 2027"
   },
   "Mehr Überblick. Mehr Kontrolle.": {
     "en": "A clearer view. More control.",
